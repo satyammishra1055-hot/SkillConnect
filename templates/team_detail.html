@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ team.name }} | SkillConnect{% endblock %}
+{% block content %}
+<a href="{{ url_for('teams') }}" class="text-decoration-none">← Back to teams</a>
+<div class="content-card mt-3"><span class="pill">Project team</span><h2 class="section-title mt-3">{{ team.name }}</h2><p class="text-muted">{{ team.description }}</p><p class="small text-muted">Created by {{ team.creator_name }} · Max {{ team.max_members }} members</p><h6 class="mt-4">Skills needed</h6><div class="skill-list">{% for s in team.required_skills.split(',') if s.strip() %}<span class="skill">{{ s.strip() }}</span>{% else %}<span class="text-muted small">No specific skills listed.</span>{% endfor %}</div>
+<h5 class="mt-4">Team members ({{ members|length }})</h5><div class="row g-2">{% for m in members %}<div class="col-md-6"><div class="member-tile"><div class="avatar small-avatar">{{ m.name[:1].upper() }}</div><div><b>{{ m.name }}</b><div class="small text-muted">{{ m.branch or 'Branch not added' }} · {{ m.role }}</div><div class="small">{{ m.skills }}</div></div></div></div>{% endfor %}</div>
+{% if is_member %}<div class="alert alert-success mt-4 mb-0">You are a member of this team.</div>{% elif pending %}<div class="alert alert-info mt-4 mb-0">Your join request is pending.</div>{% elif members|length >= team.max_members %}<div class="alert alert-warning mt-4 mb-0">This team is full.</div>{% else %}<form method="post" action="{{ url_for('join_team', team_id=team.id) }}" class="mt-4"><button class="btn btn-primary">Request to join this team</button></form>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Create team | SkillConnect{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">START SOMETHING</span><h2 class="section-title">Create a project team</h2><p class="text-muted">Describe the idea and the skills you need. Other students can request to join.</p></div>
+<div class="content-card"><form method="post" class="row g-3">
+<div class="col-12"><label class="form-label">Team / project name</label><input class="form-control" name="name" required maxlength="100" placeholder="e.g. Campus Lost & Found"></div>
+<div class="col-12"><label class="form-label">Project description</label><textarea class="form-control" rows="4" name="description" required maxlength="1000" placeholder="What are you building and what problem does it solve?"></textarea></div>
+<div class="col-md-8"><label class="form-label">Skills needed</label><input class="form-control" name="required_skills" placeholder="Python, Flask, UI Design"></div>
+<div class="col-md-4"><label class="form-label">Maximum team members</label><input class="form-control" type="number" name="max_members" value="4" min="2" max="20"></div>
+<div class="col-12"><button class="btn btn-primary">Create team</button><a class="btn btn-light ms-2" href="{{ url_for('teams') }}">Cancel</a></div>
+</form></div>
+{% endblock %}

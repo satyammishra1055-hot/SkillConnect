@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Dashboard | SkillConnect{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"><div><span class="eyebrow">YOUR SPACE</span><h2 class="section-title mb-1">Hey, {{ user.name.split(' ')[0] }} 👋</h2><p class="text-muted mb-0">Keep your profile current and find your next collaborator.</p></div><a class="btn btn-primary" href="{{ url_for('edit_profile') }}">Edit profile</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-4"><div class="content-card h-100"><div class="avatar big purple">{{ user.name[:1].upper() }}</div><h5 class="mt-3 mb-1">{{ user.name }}</h5><p class="text-muted mb-2">{{ user.branch or 'Branch not added' }} · {{ user.year or 'Year not added' }}</p><p>{{ user.bio or 'Add a short bio to help teammates know you.' }}</p><div class="skill-list">{% for s in user.skills.split(',') if s.strip() %}<span class="skill">{{ s.strip() }}</span>{% else %}<span class="text-muted small">No skills added yet.</span>{% endfor %}</div><div class="mt-3 small">{% if user.looking_for_team %}<span class="text-success">● Looking for a team</span>{% else %}<span class="text-muted">● Not looking for a team</span>{% endif %}</div></div></div>
+  <div class="col-lg-8"><div class="content-card h-100"><div class="d-flex justify-content-between"><h5>My teams</h5><a href="{{ url_for('create_team') }}">+ Create team</a></div>
+  {% for team in teams %}<div class="list-row"><div><b>{{ team.name }}</b><div class="small text-muted">{{ team.member_count }}/{{ team.max_members }} members · {{ team.role }}</div></div><a href="{{ url_for('team_detail', team_id=team.id) }}" class="btn btn-sm btn-outline-primary">Open</a></div>{% else %}<div class="empty-state mt-3">You haven't joined a team yet. <a href="{{ url_for('teams') }}">Explore teams</a>.</div>{% endfor %}
+  </div></div>
+</div>
+<div class="content-card"><div class="d-flex justify-content-between align-items-center mb-2"><h5 class="mb-0">Join requests for your teams</h5><span class="pill">{{ requests|length }} pending</span></div>
+{% for req in requests %}<div class="list-row"><div><b>{{ req.requester_name }}</b> wants to join <b>{{ req.team_name }}</b><div class="small text-muted">{{ req.created_at }}</div></div><div class="d-flex gap-2"><form method="post" action="{{ url_for('handle_request', request_id=req.id, action='accept') }}"><button class="btn btn-sm btn-success">Accept</button></form><form method="post" action="{{ url_for('handle_request', request_id=req.id, action='reject') }}"><button class="btn btn-sm btn-outline-danger">Reject</button></form></div></div>{% else %}<p class="text-muted mb-0 mt-3">No pending requests right now.</p>{% endfor %}
+</div>
+{% endblock %}

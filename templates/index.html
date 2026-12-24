@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}SkillConnect | Build your team{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="eyebrow">STUDENT COLLABORATION PLATFORM</span>
+      <h1 class="display-5 fw-bold mt-3">Your next great project starts with the right team.</h1>
+      <p class="lead mt-3">Show your skills, discover talented students and find teammates beyond your usual friend circle.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        {% if logged_in_user %}
+          <a class="btn btn-primary btn-lg" href="{{ url_for('dashboard') }}">Open dashboard</a>
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('students') }}">Explore students</a>
+        {% else %}
+          <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Create your profile</a>
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Log in</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-card">
+        <div class="d-flex justify-content-between align-items-center mb-3"><strong>Team match preview</strong><span class="status-dot">● Live concept</span></div>
+        <div class="person-row"><div class="avatar purple">A</div><div><b>Alex Morgan</b><small>Python · Data analysis</small></div><span class="match">Skills</span></div>
+        <div class="person-row"><div class="avatar orange">S</div><div><b>Sam Patel</b><small>UI/UX · Frontend</small></div><span class="match">Design</span></div>
+        <div class="person-row"><div class="avatar green">R</div><div><b>Riya Shah</b><small>IoT · ESP32</small></div><span class="match">Hardware</span></div>
+        <div class="text-center pt-3 small text-muted">Different skills. One team. One idea.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="row g-3 mb-5">
+  <div class="col-md-4"><div class="stat-card"><div class="stat-number">{{ stats.students }}</div><div class="text-muted">Student profiles</div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div class="stat-number">{{ stats.teams }}</div><div class="text-muted">Teams created</div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div class="stat-number">{{ stats.open_profiles }}</div><div class="text-muted">Open to teaming up</div></div></div>
+</div>
+<div class="d-flex justify-content-between align-items-end mb-3"><div><span class="eyebrow">GET INVOLVED</span><h2 class="section-title">Teams looking for talent</h2></div><a href="{{ url_for('teams') }}" class="text-decoration-none">Explore all →</a></div>
+<div class="row g-3">
+{% for team in teams %}
+  <div class="col-md-4"><div class="content-card h-100"><span class="pill">Project team</span><h5 class="mt-3">{{ team.name }}</h5><p class="text-muted">{{ team.description[:115] }}{% if team.description|length > 115 %}…{% endif %}</p><div class="small text-muted mb-3">By {{ team.creator_name }} · {{ team.member_count }}/{{ team.max_members }} members</div><a class="btn btn-outline-primary btn-sm" href="{{ url_for('team_detail', team_id=team.id) }}">View team</a></div></div>
+{% else %}
+  <div class="col-12"><div class="empty-state">No teams yet. Be the first to create one after registering.</div></div>
+{% endfor %}
+</div>
+{% endblock %}
